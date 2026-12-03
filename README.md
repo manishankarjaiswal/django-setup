@@ -27,4 +27,5 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-The application will be accessible at `http://127.0.0.1:8000/`. You can verify the health check endpoint at `http://127.0.0.1:8000/health/`.
+The application will be accessible at `http://127.0.0.1:8000/`.
+You can verify the health check endpoint at `http://127.0.0.1:8000/health/`.
