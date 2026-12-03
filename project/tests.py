@@ -20,26 +20,26 @@ class HealthCheckApiTest(SimpleTestCase):
         self.assertEqual(response.json(), {"status": "ok"})
 
 
-class MultiplyApiTest(SimpleTestCase):
+class AddApiTest(SimpleTestCase):
     def setUp(self):
         self.client = Client()
-        self.url = reverse("multiply")
+        self.url = reverse("add")
 
-    def test_multiply_success(self):
+    def test_add_success(self):
         response = self.client.get(self.url, {"a": "5", "b": "10"})
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"product": 50.0})
+        self.assertEqual(response.json(), {"sum": 15.0})
 
-    def test_multiply_negative_and_decimal(self):
+    def test_add_negative_and_decimal(self):
         response = self.client.get(self.url, {"a": "-2.5", "b": "4"})
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"product": -10.0})
+        self.assertEqual(response.json(), {"sum": 1.5})
 
         response = self.client.get(self.url, {"a": "1.5", "b": "2.5"})
         self.assertEqual(response.status_code, 200)
-        self.assertAlmostEqual(response.json()["product"], 3.75)
+        self.assertAlmostEqual(response.json()["sum"], 4.0)
 
-    def test_multiply_missing_params(self):
+    def test_add_missing_params(self):
         # Missing both parameters
         response = self.client.get(self.url)
         self.assertEqual(response.status_code, 400)
@@ -55,7 +55,7 @@ class MultiplyApiTest(SimpleTestCase):
         self.assertEqual(response.status_code, 400)
         self.assertIn("error", response.json())
 
-    def test_multiply_invalid_params(self):
+    def test_add_invalid_params(self):
         response = self.client.get(self.url, {"a": "abc", "b": "10"})
         self.assertEqual(response.status_code, 400)
         self.assertIn("error", response.json())
@@ -69,5 +69,9 @@ class MultiplyApiTest(SimpleTestCase):
         self.assertIn("error", response.json())
 
         response = self.client.get(self.url, {"a": "nan", "b": "5"})
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("error", response.json())
+
+        response = self.client.get(self.url, {"a": "inf", "b": "5"})
         self.assertEqual(response.status_code, 400)
         self.assertIn("error", response.json())

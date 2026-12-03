@@ -40,12 +40,12 @@ class BinaryOperationView(View):
         return JsonResponse({self.operation_name: result})
 
 
-class MultiplyView(BinaryOperationView):
-    operation_name = "product"
+class AddView(BinaryOperationView):
+    operation_name = "sum"
 
     def calculate(self, a: float, b: float) -> float:
-        return a * b
+        return a + b
 
 
 health_check = HealthCheckView.as_view()
-multiply = MultiplyView.as_view()
+add = AddView.as_view()
