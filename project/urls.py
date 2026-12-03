@@ -3,10 +3,11 @@
 from django.contrib import admin
 from django.urls import path
 
-from project.views import health_check, multiply
+from project.views import AddView, HealthCheckView, MultiplyView
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("health/", health_check, name="health_check"),
-    path("multiply/", multiply, name="multiply"),
+    path("health/", HealthCheckView.as_view(), name="health_check"),
+    path("multiply/", MultiplyView.as_view(), name="multiply"),
+    path("add/", AddView.as_view(), name="add"),
 ]
