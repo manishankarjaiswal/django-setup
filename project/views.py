@@ -47,13 +47,5 @@ class MultiplyView(BinaryOperationView):
         return a * b
 
 
-class AddView(BinaryOperationView):
-    operation_name = "sum"
-
-    def calculate(self, a: float, b: float) -> float:
-        return a + b
-
-
 health_check = HealthCheckView.as_view()
 multiply = MultiplyView.as_view()
-add = AddView.as_view()
