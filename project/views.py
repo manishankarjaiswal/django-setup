@@ -9,6 +9,11 @@ class HealthCheckView(View):
         return JsonResponse({"status": "ok"})
 
 
+class HelloView(View):
+    def get(self, request, *args, **kwargs):
+        return JsonResponse({"message": "hello"})
+
+
 class BinaryOperationView(View):
     operation_name = ""
 
@@ -48,4 +53,5 @@ class MultiplyView(BinaryOperationView):
 
 
 health_check = HealthCheckView.as_view()
+hello = HelloView.as_view()
 multiply = MultiplyView.as_view()
