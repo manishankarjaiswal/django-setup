@@ -20,6 +20,17 @@ class HealthCheckApiTest(SimpleTestCase):
         self.assertEqual(response.json(), {"status": "ok"})
 
 
+class HelloApiTest(SimpleTestCase):
+    def setUp(self):
+        self.client = Client()
+        self.url = reverse("hello")
+
+    def test_hello_success(self):
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"message": "hello"})
+
+
 class MultiplyApiTest(SimpleTestCase):
     def setUp(self):
         self.client = Client()
